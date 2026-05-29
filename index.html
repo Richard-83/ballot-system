@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Balloting System</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#f9fafa,
+#ff8903,
+#435177
+);
+
+background-size:cover;
+
+color:white;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+padding:20px;
+}
+
+.container{
+
+width:100%;
+max-width:1000px;
+
+background:rgba(40,40,40,0.95);
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 0 30px rgba(0,0,0,0.6);
+
+backdrop-filter:blur(5px);
+
+}
+
+.header{
+
+background:#2b2b2b;
+
+padding:25px;
+
+text-align:center;
+
+border-bottom:4px solid white;
+
+}
+
+.header h1{
+
+font-size:42px;
+
+}
+
+.header p{
+
+margin-top:10px;
+
+color:#ddd;
+
+font-size:17px;
+
+}
+
+.content{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+
+padding:20px;
+
+}
+
+.card{
+
+background:#000000;
+
+padding:20px;
+
+border-radius:15px;
+
+}
+
+.card h2{
+
+margin-bottom:20px;
+
+}
+
+.participants li{
+
+list-style:none;
+
+background:#555;
+
+margin-bottom:12px;
+
+padding:15px;
+
+border-radius:10px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+font-size:18px;
+
+}
+
+select{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:10px;
+
+margin-bottom:20px;
+
+font-size:16px;
+
+}
+
+.machine{
+
+width:240px;
+
+height:240px;
+
+margin:auto;
+
+border-radius:50%;
+
+border:12px solid white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:#2c2c2c;
+
+font-size:100px;
+
+font-weight:bold;
+
+transition:transform 0.1s linear;
+
+box-shadow:0 0 20px rgba(255,255,255,0.3);
+
+}
+
+button{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:20px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+margin-top:20px;
+
+transition:0.3s;
+
+}
+
+.start-btn{
+
+background:white;
+
+color:#222;
+
+}
+
+.start-btn:hover{
+
+background:#ddd;
+
+}
+
+.reset-btn{
+
+background:#dd7b2a;
+
+color:white;
+
+}
+
+.reset-btn:hover{
+
+background:#5258a1;
+
+}
+
+.status{
+
+margin-top:20px;
+
+background:white;
+
+color:#222;
+
+padding:15px;
+
+border-radius:10px;
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+.footer{
+
+background:#2b2b2b;
+
+padding:15px;
+
+text-align:center;
+
+color:#ddd;
+
+}
+
+@media(max-width:700px){
+
+.content{
+
+grid-template-columns:1fr;
+
+}
+
+.machine{
+
+width:200px;
+height:200px;
+font-size:80px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>6 MEN CONTRIBUTION BALLOT SYSTEM</h1>
+
+<p>
+One participant can ballot only once and
+numbers cannot repeat.
+</p>
+
+</div>
+
+<div class="content">
+
+<!-- LEFT -->
+
+<div class="card">
+
+<h2>Participants</h2>
+
+<ul
+class="participants"
+id="participantsList"
+>
+
+<li>Bentil <span>❌</span></li>
+<li>Osubroni <span>❌</span></li>
+<li>Richard <span>❌</span></li>
+<li>Seth <span>❌</span></li>
+<li>Stephen <span>❌</span></li>
+<li>Samuel <span>❌</span></li>
+
+</ul>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="card">
+
+<h2>Automatic Balloting</h2>
+
+<select id="personSelect">
+
+<option value="">
+-- Select Participant --
+</option>
+
+<option>Bentil</option>
+<option>Osubroni</option>
+<option>Richard</option>
+<option>Seth</option>
+<option>Stephen</option>
+<option>Samuel</option>
+
+</select>
+
+<div
+class="machine"
+id="machine"
+>
+
+<div id="numberDisplay">?</div>
+
+</div>
+
+<button
+class="start-btn"
+onclick="startBallot()"
+>
+
+🎲 START BALLOT
+
+</button>
+
+<button
+class="reset-btn"
+onclick="resetBallot()"
+>
+
+🔄 RESET FOR NEW ROUND
+
+</button>
+
+<div
+class="status"
+id="status"
+>
+
+Waiting for participant...
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<p>Secure • Fair • Live Online Balloting</p>
+<p 
+  style="margin-top: 15px;
+  font-size:15px;
+  color:#ddd;">
+  @ May 2026
+  Designed & Developed by <b>Richard Archer</b>
+</p>
+
+</div>
+
+</div>
+
+<!-- FIREBASE SCRIPT -->
+
+<script type="module">
+
+// FIREBASE IMPORTS
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+getDoc,
+onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+
+// FIREBASE CONFIG
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyBNrPIcXaxMOVPg2xmFi60tiwVKuiqGPlg",
+
+authDomain: "bs-online-app.firebaseapp.com",
+
+projectId: "bs-online-app",
+
+storageBucket: "bs-online-app.firebasestorage.app",
+
+messagingSenderId: "342987770419",
+
+appId: "1:342987770419:web:cc144e167fe486410db146",
+
+measurementId: "G-6ECXB9PV0M"
+
+};
+
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+// ADMIN PASSWORD
+
+const ADMIN_PASSWORD = "admin123";
+
+
+// PARTICIPANTS
+
+const participants = [
+
+"Bentil",
+"Osubroni",
+"Richard",
+"Seth",
+"Stephen",
+"Samuel"
+
+];
+
+
+// ELEMENTS
+
+const participantList =
+document.getElementById("participantsList");
+
+const numberDisplay =
+document.getElementById("numberDisplay");
+
+const statusBox =
+document.getElementById("status");
+
+const machine =
+document.getElementById("machine");
+
+const ballotRef =
+doc(db,"ballot","live");
+
+
+// RENDER PARTICIPANTS
+
+function renderParticipants(data){
+
+participantList.innerHTML = "";
+
+participants.forEach(name=>{
+
+let result = "❌";
+
+if(data && data[name]){
+
+result =
+"✅ Number " + data[name];
+
+}
+
+participantList.innerHTML += `
+
+<li>
+${name}
+<span>${result}</span>
+</li>
+
+`;
+
+});
+
+}
+
+
+// LIVE REALTIME LISTENER
+
+onSnapshot(ballotRef,(snapshot)=>{
+
+if(snapshot.exists()){
+
+renderParticipants(snapshot.data());
+
+}else{
+
+renderParticipants({});
+
+}
+
+});
+
+
+// START BALLOT
+
+async function startBallot(){
+
+const person =
+document.getElementById("personSelect").value;
+
+if(person === ""){
+
+alert("Please select participant.");
+
+return;
+
+}
+
+
+// GET CURRENT DATA
+
+const snap =
+await getDoc(ballotRef);
+
+let current = {};
+
+if(snap.exists()){
+
+current = snap.data();
+
+}
+
+
+// CHECK DUPLICATE PERSON
+
+if(current[person]){
+
+alert(person + " already balloted.");
+
+return;
+
+}
+
+
+// AVAILABLE NUMBERS
+
+const usedNumbers =
+Object.values(current);
+
+const availableNumbers =
+[1,2,3,4,5,6]
+.filter(
+num => !usedNumbers.includes(num)
+);
+
+if(availableNumbers.length === 0){
+
+alert("All ballot numbers taken.");
+
+return;
+
+}
+
+
+// SPIN EFFECT
+
+statusBox.innerHTML =
+"🎰 Spinning...";
+
+let rotation = 0;
+
+const spinning =
+setInterval(()=>{
+
+numberDisplay.innerHTML =
+Math.floor(Math.random()*6)+1;
+
+rotation += 35;
+
+machine.style.transform =
+`rotate(${rotation}deg)`;
+
+},100);
+
+
+// FINAL RESULT
+
+setTimeout(async()=>{
+
+clearInterval(spinning);
+
+const finalNumber =
+
+availableNumbers[
+Math.floor(
+Math.random() *
+availableNumbers.length
+)
+];
+
+numberDisplay.innerHTML =
+finalNumber;
+
+current[person] =
+finalNumber;
+
+
+// SAVE TO FIRESTORE
+
+await setDoc(ballotRef,current);
+
+statusBox.innerHTML =
+
+"✅ " +
+person +
+" received ballot number " +
+finalNumber;
+
+},5000);
+
+}
+
+
+// ADMIN RESET FUNCTION
+
+async function resetBallot(){
+
+const password = prompt(
+
+"Enter Admin Password"
+
+);
+
+if(password !== ADMIN_PASSWORD){
+
+alert("❌ Incorrect admin password.");
+
+return;
+
+}
+
+
+// RESET DATABASE
+
+await setDoc(ballotRef,{});
+
+numberDisplay.innerHTML = "?";
+
+statusBox.innerHTML =
+"🔄 Balloting reset for new round.";
+
+alert("✅ Reset successful.");
+
+}
+
+
+// MAKE FUNCTIONS GLOBAL
+
+window.startBallot =
+startBallot;
+
+window.resetBallot =
+resetBallot;
+
+</script>
+
+</body>
+</html>
